@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Buy Planner">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Purchase Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--panel2:#1d2940;--line:#2b3852;--text:#f4f6fb;--muted:#9aa8bf;--accent:#8b9cff;--green:#57d6a0;--red:#ff7f87}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom));}
+main{max-width:680px;margin:auto}.top{padding:24px 2px 18px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.6px}.top h1{font-size:30px;letter-spacing:-1px;margin:6px 0}.sub{color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.section-title{font-size:17px;font-weight:750;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel2);padding:13px;border-radius:13px;min-width:0}.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.stat strong{font-size:21px;letter-spacing:-.5px;overflow-wrap:anywhere}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;background:#0f1729;color:var(--text);padding:11px 12px;font:inherit;font-size:16px;outline:none}input:focus,select:focus{border-color:var(--accent)}.field{min-width:0;margin-bottom:12px}
+button{border:0;border-radius:11px;min-height:46px;padding:10px 15px;font:inherit;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:#101629;width:100%}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{color:var(--red)}.muted{color:var(--muted)}.items{display:grid;gap:10px}.item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.itemhead{display:flex;justify-content:space-between;gap:10px}.itemname{font-weight:750;overflow-wrap:anywhere}.price{font-weight:800;font-size:18px;margin-top:5px}.pill{font-size:11px;font-weight:800;border-radius:30px;padding:5px 9px;background:var(--panel2);height:max-content;white-space:nowrap}.itemfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;font-size:13px}.actions{display:flex;gap:7px}.actions button{min-height:36px;padding:7px 10px;font-size:12px}.good{color:var(--green)}.bad{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:26px 10px;border:1px dashed var(--line);border-radius:14px}.progress{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:13px}.bar{height:100%;width:0;background:var(--accent);border-radius:8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:sticky;bottom:12px;background:#243451;border:1px solid #405477;border-radius:12px;padding:11px 14px;margin-top:12px;display:none;font-size:13px}
+@media(min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="eyebrow">PERSONAL FINANCE</div><h1>Purchase Planner</h1><div class="sub">Plan what to buy. Know what you can afford.</div></header>
+<section class="card">
+<h2 class="section-title">Your money</h2>
+<div class="grid">
+<div class="field"><label for="balance">AVAILABLE MONEY</label><input id="balance" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="daily">EARNINGS PER WORKING DAY</label><input id="daily" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<div class="field" style="margin-bottom:0"><label for="currency">CURRENCY</label><select id="currency"><option value="PLN">PLN — zł</option><option value="EUR">EUR — €</option><option value="USD">USD — $</option><option value="GBP">GBP — £</option></select></div>
+</section>
+<section class="stats">
+<div class="stat"><small>Available</small><strong id="sBalance">0 zł</strong></div>
+<div class="stat"><small>Wishlist total</small><strong id="sTotal">0 zł</strong></div>
+<div class="stat"><small>After all purchases</small><strong id="sAfter">0 zł</strong></div>
+</section>
+<section class="card">
+<h2 class="section-title">Add a purchase</h2>
+<form id="addForm">
+<div class="field"><label for="name">ITEM NAME</label><input id="name" maxlength="70" placeholder="e.g. MacBook, watch, car..." required></div>
+<div class="grid">
+<div class="field"><label for="price">PRICE</label><input id="price" type="number" min=".01" step=".01" placeholder="0.00" required></div>
+<div class="field"><label for="urgency">URGENCY</label><select id="urgency"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option><option value="4">Critical</option></select></div>
+</div><button class="primary" type="submit">＋ Add to wishlist</button>
+</form>
+</section>
+<section style="margin:22px 0">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px"><h2 class="section-title" style="margin:0">Your wishlist <span class="muted" id="count">(0)</span></h2><select id="sort" aria-label="Sort items" style="width:auto;min-height:40px;padding:7px;font-size:13px"><option value="urgency">Urgency</option><option value="high">Price: high</option><option value="low">Price: low</option><option value="name">Name A–Z</option></select></div>
+<div class="items" id="items"><div class="empty">Your wishlist is empty. Add your first item above.</div></div>
+</section>
+<section class="card">
+<h2 class="section-title">Work calculator</h2>
+<div class="field"><label for="target">SELECT AN ITEM</label><select id="target"><option value="">Add an item first</option></select></div>
+<div class="stats">
+<div class="stat"><small>Still needed</small><strong id="needed">—</strong></div>
+<div class="stat"><small>Working days</small><strong id="days">—</strong></div>
+</div>
+<div id="workText" class="hint" style="margin-top:12px" aria-live="polite">Choose an item to calculate how many days you need to work.</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</section>
+<p class="hint">Your data is saved on this device automatically. It stays available after closing and reopening the app. Avoid clearing Safari website data if you want to keep it. This app does not sync across devices.</p>
+<div class="toast" id="toast" role="status"></div>
+</main>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const DB='purchase-planner-db', STORE='state';let data={balance:0,daily:0,currency:'PLN',items:[]},db;
+const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)+' '+({PLN:'zł',EUR:'€',USD:'$',GBP:'£'}[data.currency]||data.currency);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function save(){if(!db)return;const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(data,'main');tx.oncomplete=()=>showToast('Saved on this device');}
+function load(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get('main');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+let toastTimer;function showToast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',1500);}
+function syncInputs(){$('balance').value=data.balance;$('daily').value=data.daily;$('currency').value=data.currency;}
+function render(){
+const total=data.items.reduce((s,x)=>s+x.price,0),after=data.balance-total;
+$('sBalance').textContent=money(data.balance);$('sTotal').textContent=money(total);$('sAfter').textContent=money(after);$('sAfter').className=after>=0?'good':'bad';$('count').textContent='('+data.items.length+')';
+let list=[...data.items],sort=$('sort').value;
+if(sort==='urgency')list.sort((a,b)=>b.urgency-a.urgency);if(sort==='high')list.sort((a,b)=>b.price-a.price);if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+const urg={1:'LOW',2:'MEDIUM',3:'HIGH',4:'CRITICAL'};
+$('items').innerHTML=list.length?list.map(x=>{let gap=Math.max(0,x.price-data.balance);return `<article class="item"><div class="itemhead"><div style="min-width:0"><div class="itemname">${escapeHTML(x.name)}</div><div class="price">${money(x.price)}</div></div><span class="pill">${urg[x.urgency]}</span></div><div class="itemfoot"><span class="${gap===0?'good':'muted'}">${gap===0?'You can afford this':'Need '+money(gap)+' more'}</span><div class="actions"><button class="secondary" data-do="calc" data-id="${x.id}">Calculate</button><button class="secondary danger" data-do="delete" data-id="${x.id}">Delete</button></div></div></article>`}).join(''):'<div class="empty">Your wishlist is empty. Add your first item above.</div>';
+const selected=$('target').value;$('target').innerHTML=data.items.length?'<option value="">Choose an item...</option>'+data.items.map(x=>`<option value="${x.id}">${escapeHTML(x.name)} — ${money(x.price)}</option>`).join(''):'<option value="">Add an item first</option>';
+if(data.items.some(x=>String(x.id)===selected))$('target').value=selected;else $('target').value='';
+calculate();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function calculate(){let x=data.items.find(i=>String(i.id)===$('target').value);if(!x){$('needed').textContent='—';$('days').textContent='—';$('workText').textContent='Choose an item to calculate how many days you need to work.';$('bar').style.width='0%';return;}
+let gap=Math.max(0,x.price-data.balance),days=data.daily>0?Math.ceil(gap/data.daily):null;$('needed').textContent=money(gap);$('days').textContent=gap===0?'0':days===null?'∞':days;
+$('workText').textContent=gap===0?'You already have enough money to buy this item.':days===null?'Enter your earnings per working day above.':`You need ${days} working day${days===1?'':'s'} if you save all your daily earnings.`;$('bar').style.width=Math.min(100,data.balance/x.price*100)+'%';
+}
+['balance','daily','currency'].forEach(id=>$(id).addEventListener('input',()=>{data.balance=Math.max(0,Number($('balance').value)||0);data.daily=Math.max(0,Number($('daily').value)||0);data.currency=$('currency').value;render();save();}));
+$('addForm').addEventListener('submit',e=>{e.preventDefault();let name=$('name').value.trim(),price=Number($('price').value);if(!name||!Number.isFinite(price)||price<=0)return;data.items.push({id:Date.now()+Math.random(),name,price,urgency:Number($('urgency').value)});$('name').value='';$('price').value='';render();save();});
+$('items').addEventListener('click',e=>{let b=e.target.closest('button[data-do]');if(!b)return;let id=Number(b.dataset.id);if(b.dataset.do==='delete'){data.items=data.items.filter(x=>x.id!==id);render();save();}else{$('target').value=String(id);calculate();$('target').scrollIntoView({behavior:'smooth',block:'center'});}});
+$('target').addEventListener('change',calculate);$('sort').addEventListener('change',render);
+(async()=>{try{db=await openDB();let saved=await load();if(saved){data=saved;syncInputs();}render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){render();showToast('Storage unavailable — check browser settings');}})();
+})();
+</script>
+</body></html>
