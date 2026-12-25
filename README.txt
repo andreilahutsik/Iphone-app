@@ -1,19 +1,15 @@
-MONEY PLANNER v6.5.0
+MONEY PLANNER v7.0.0
 
-GitHub Pages update:
-1. Export a backup from Settings on your current app before replacing files.
-2. Extract this ZIP.
-3. Upload/replace ALL files in the repository root (index.html, sw.js, manifest.json, icon-192.png, icon-512.png).
-4. Commit the changes and wait for GitHub Pages to deploy.
-5. Open the site on iPhone and Mac while online. The app checks for updates when opened and when it returns to the foreground.
-6. Confirm the footer says v6.5.0.
+Upload every file in this folder to the root of your GitHub Pages repository, replacing the previous app files.
 
-This update preserves the existing IndexedDB database name and structure. Do NOT clear Safari website data or uninstall the app.
+Before replacing: open the current app and export a JSON backup from Settings. Do not clear Safari website data or uninstall the PWA.
 
-Cloud sync changes:
-- Unsynced local changes are remembered across reloads.
-- Offline changes stay on the device and retry when connectivity returns.
-- A detected newer cloud timestamp blocks silent automatic overwrite.
-- Pressing Sync now while local changes are pending asks before replacing the cloud copy.
+New in 7.0.0:
+- Financial dashboard: net worth, monthly savings, savings rate, average daily spending, upcoming recurring expenses and safe-to-spend estimate.
+- Monthly category budgets with progress bars.
+- Multiple savings goals with progress tracking and optional deadlines.
+- Smart affordability calculation on each wishlist card.
+- Main affordability calculator supports wishlist total, group, individual item or exact custom amount, with selectable saving-rate basis.
+- Updated service worker cache version for the release.
 
-Important: Before updating, export a backup from Settings. The app's data is stored separately on each device until cloud sync succeeds.
+Notes: Dashboard estimates use the transactions, account balances, exchange rates and recurring items already entered. The safe-to-spend number subtracts recurring expenses due within 30 days; it is an estimate, not a bank balance guarantee.
