@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-planner-v7.1.0';
+const CACHE_NAME = 'money-planner-v7.2.0';
 const CORE = ['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => { event.waitUntil((async()=>{const c=await caches.open(CACHE_NAME);await c.addAll(CORE);await self.skipWaiting();})()); });
 self.addEventListener('activate', event => { event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('money-planner-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim();})()); });
