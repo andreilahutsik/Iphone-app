@@ -3,7 +3,7 @@
 :root{color-scheme:dark;--bg:#0b1020;--p:#151d30;--p2:#1d2940;--line:#2b3852;--t:#f4f6fb;--m:#9aa8bf;--a:#9aa8ff;--g:#57d6a0;--r:#ff858d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}main{max-width:740px;margin:auto}.top{padding:22px 2px 12px}.eyebrow{font-size:11px;color:var(--a);font-weight:800;letter-spacing:1.5px}h1{font-size:30px;margin:5px 0}.muted,.hint{color:var(--m)}.hint{font-size:12px;line-height:1.5}.card,.item{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:14px;margin:11px 0}.title{font-size:17px;font-weight:800;margin:0 0 12px}.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--p2);padding:11px;border-radius:12px;min-width:0}.stat small{display:block;color:var(--m);font-size:11px;margin-bottom:5px}.stat strong{font-size:19px;overflow-wrap:anywhere}label{display:block;font-size:11px;color:var(--m);margin:0 0 6px;font-weight:750}.field{min-width:0;margin-bottom:10px}input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#0f1729;color:var(--t);padding:10px;font:inherit;font-size:16px}textarea{min-height:70px}button{border:0;border-radius:10px;min-height:40px;padding:8px 11px;font:inherit;font-size:13px;font-weight:750}.primary{background:var(--a);color:#101629;width:100%}.secondary{background:var(--p2);color:var(--t);border:1px solid var(--line)}.danger{color:var(--r)}.good{color:var(--g)}.bad{color:var(--r)}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.stack{display:grid;gap:9px}.pill{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:var(--p2)}.price{font-size:19px;font-weight:850;margin-top:4px}.foot,.actions{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.foot{margin-top:11px;font-size:12px}.actions button{min-height:33px;padding:6px 9px;font-size:12px}.empty{padding:22px;text-align:center;color:var(--m);border:1px dashed var(--line);border-radius:12px}.barbg{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}.bar{height:100%;background:var(--g)}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 8px}.tab{background:transparent;color:var(--m);border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--p2);color:var(--t);border-color:var(--a)}a{color:var(--a);overflow-wrap:anywhere}.photo{width:100%;max-height:230px;object-fit:cover;border-radius:10px;margin-top:9px}.thumb{width:76px;height:76px;object-fit:cover;border-radius:10px}.editor{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.editor[hidden]{display:none}.saving{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:12px}.saving button{min-width:85px}.toast{display:none;position:sticky;bottom:8px;background:#263653;padding:10px;border-radius:10px;margin-top:10px}
 @media(min-width:560px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body><main>
-<header class="top"><div class="eyebrow">PERSONAL FINANCE</div><h1>Purchase Planner</h1><div class="muted">Track each purchase, its photos, details and savings progress.</div></header>
+<header class="top"><div class="row" style="align-items:flex-start"><div><div class="eyebrow">PERSONAL FINANCE</div><h1>Purchase Planner</h1><div class="muted">Track each purchase, its photos, details and savings progress.</div></div><button class="secondary" type="button" id="settingsOpen" aria-label="Open settings" title="Settings" style="min-width:44px;font-size:20px;padding:7px">⚙</button></div></header>
 <nav class="tabs"><button class="tab active" data-tab="home">Overview</button><button class="tab" data-tab="wishlist">Wishlist</button><button class="tab" data-tab="history">Purchased</button></nav>
 <section id="home"><div class="card"><h2 class="title">Your finances</h2><div class="grid"><div class="field"><label>AVAILABLE MONEY</label><input id="balance" type="number" min="0" step=".01"></div><div class="field"><label>EARNINGS PER WORKDAY</label><input id="daily" type="number" min="0" step=".01"></div></div><label>CURRENCY</label><select id="currency"><option value="PLN">PLN — zł</option><option value="EUR">EUR — €</option><option value="USD">USD — $</option><option value="GBP">GBP — £</option></select></div>
 <div class="stats"><div class="stat"><small>Available money</small><strong id="sb">—</strong></div><div class="stat"><small>Wishlist total</small><strong id="st">—</strong></div><div class="stat"><small>After wishlist</small><strong id="sa">—</strong></div></div>
@@ -32,10 +32,54 @@ function photoData(file){return new Promise((ok,no)=>{if(!file||!file.type.start
 $('photo').onchange=async e=>{pendingPhoto='';$('preview').innerHTML='';if(!e.target.files[0])return;try{pendingPhoto=await photoData(e.target.files[0]);$('preview').innerHTML=`<img class="photo" src="${pendingPhoto}" alt="Photo preview">`}catch{toast('Could not read that photo')}};
 $('add').onsubmit=e=>{e.preventDefault();let name=$('name').value.trim(),price=Number($('price').value),group=$('newgroup').value.trim()||$('group').value||'General',url=$('url').value.trim();if(!name||price<=0)return;if(url){try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch{toast('Enter a valid http/https link');return}}s.groups.push(group);s.items.push({id:Date.now()+Math.random(),name,price,group,urgency:+$('urg').value,description:$('desc').value.trim(),url,photo:pendingPhoto,saved:0});pendingPhoto='';e.target.reset();$('preview').innerHTML='';$('urg').value='2';persist();toast('Item added')};
 $('balance').oninput=()=>{s.balance=Math.max(0,Number($('balance').value)||0);persist()};$('daily').oninput=()=>{s.daily=Math.max(0,Number($('daily').value)||0);persist()};$('currency').onchange=()=>{s.currency=$('currency').value;persist()};
-$('items').addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b)return;let id=Number(b.dataset.id),a=b.dataset.act,x=s.items.find(i=>i.id===id);if(a==='edit'){$('ed-'+id).hidden=false;return}if(a==='cancel'){$('ed-'+id).hidden=true;return}if(a==='save'&&x){let v=Number($('sv-'+id).value);if(!Number.isFinite(v)||v<0){toast('Enter a valid saved amount');return}x.saved=v;persist();toast('Savings updated');return}if(a==='removephoto'&&x){x.photo='';persist();return}if(a==='delete')s.items=s.items.filter(i=>i.id!==id);if(a==='bought'&&x){s.items=s.items.filter(i=>i.id!==id);s.history.push({...x,date:new Date().toLocaleDateString()})}if(a==='restore'){let h=s.history.find(i=>i.id===id);if(h){s.history=s.history.filter(i=>i.id!==id);let {date,...v}=h;s.items.push(v)}}persist()});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b)return;let id=Number(b.dataset.id),a=b.dataset.act,x=s.items.find(i=>i.id===id);if(a==='edit'){$('ed-'+id).hidden=false;return}if(a==='cancel'){$('ed-'+id).hidden=true;return}if(a==='save'&&x){let v=Number($('sv-'+id).value);if(!Number.isFinite(v)||v<0){toast('Enter a valid saved amount');return}x.saved=v;persist();toast('Savings updated');return}if(a==='removephoto'&&x){x.photo='';persist();return}if(a==='delete')s.items=s.items.filter(i=>i.id!==id);if(a==='bought'&&x){s.items=s.items.filter(i=>i.id!==id);s.history.push({...x,date:new Date().toLocaleDateString()})}if(a==='restore'){let h=s.history.find(i=>i.id===id);if(h){s.history=s.history.filter(i=>i.id!==id);let {date,...v}=h;s.items.push(v)}}persist()});
 $('items').addEventListener('change',async e=>{let f=e.target.closest('.editform');if(!f||e.target.name!=='photo'||!e.target.files[0])return;try{f.dataset.photo=await photoData(e.target.files[0]);toast('Photo ready. Tap Save changes.')}catch{toast('Could not read photo')}});
 $('items').addEventListener('submit',e=>{if(!e.target.matches('.editform'))return;e.preventDefault();let f=e.target,x=s.items.find(i=>String(i.id)===f.dataset.id),d=new FormData(f),price=Number(d.get('price')),url=String(d.get('url')||'').trim();if(!x||!String(d.get('name')).trim()||price<=0)return;if(url){try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch{toast('Enter a valid http/https link');return}}x.name=String(d.get('name')).trim();x.price=price;x.urgency=+d.get('urgency');x.group=String(d.get('group')||'General').trim()||'General';x.url=url;x.description=String(d.get('description')||'').trim();if(f.dataset.photo)x.photo=f.dataset.photo;s.groups.push(x.group);persist();toast('Item updated')});
 $('mode').onchange=()=>render();$('cg').onchange=calc;$('ci').onchange=calc;$('filter').onchange=render;
+
+function normalizeImported(obj){
+ if(!obj||typeof obj!=='object'||!Array.isArray(obj.items)||!Array.isArray(obj.history))throw new Error('This file is not a valid Purchase Planner backup.');
+ const currencies=['PLN','EUR','USD','GBP'];
+ const cleanItems=obj.items.map((x,i)=>{
+  if(!x||typeof x.name!=='string'||!Number.isFinite(Number(x.price))||Number(x.price)<=0)throw new Error('Backup contains an invalid wishlist item.');
+  return {...x,id:x.id??(Date.now()+i),name:x.name.slice(0,80),price:Number(x.price),urgency:[1,2,3,4].includes(Number(x.urgency))?Number(x.urgency):2,group:String(x.group||'General'),description:String(x.description||''),url:String(x.url||''),saved:Math.max(0,Number(x.saved)||0),photo:typeof x.photo==='string'?x.photo:''};
+ });
+ const cleanHistory=obj.history.map((x,i)=>({...x,id:x.id??(Date.now()+i),name:String(x.name||'Purchased item'),price:Math.max(0,Number(x.price)||0),date:String(x.date||''),group:String(x.group||'General')}));
+ return {
+  balance:Math.max(0,Number(obj.balance)||0),daily:Math.max(0,Number(obj.daily)||0),
+  currency:currencies.includes(obj.currency)?obj.currency:'PLN',
+  groups:Array.isArray(obj.groups)?obj.groups.map(String):['General'],
+  items:cleanItems,history:cleanHistory,goals:Array.isArray(obj.goals)?obj.goals:[]
+ };
+}
+$('settingsOpen').addEventListener('click',()=>{const p=$('settingsPanel');p.hidden=false;p.style.display='flex';});
+$('settingsClose').addEventListener('click',()=>{const p=$('settingsPanel');p.style.display='none';p.hidden=true;});
+$('settingsPanel').addEventListener('click',e=>{if(e.target===$('settingsPanel')){$('settingsPanel').style.display='none';$('settingsPanel').hidden=true;}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsPanel').hidden){$('settingsPanel').style.display='none';$('settingsPanel').hidden=true;}});
+$('exportBtn').addEventListener('click',()=>{
+ try{
+  const backup={format:'purchase-planner-backup',version:4,exportedAt:new Date().toISOString(),data:s};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='purchase-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('Backup exported. Keep the JSON file somewhere safe.');$('settingsPanel').style.display='none';$('settingsPanel').hidden=true;
+ }catch(err){toast('Could not export backup.')}
+});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  const incoming=normalizeImported(parsed.data||parsed);
+  if(!confirm('Import this backup and REPLACE the data currently in this app? Export your current data first if you want to keep it.'))return;
+  s=incoming;
+  $('balance').value=s.balance;$('daily').value=s.daily;$('currency').value=s.currency;
+  save();render();toast('Backup imported successfully.');$('settingsPanel').style.display='none';$('settingsPanel').hidden=true;
+ }catch(err){toast(err.message||'Could not read this backup file.')}
+ finally{e.target.value=''}
+});
+
 (async()=>{try{db=await openDB();let saved=await new Promise((ok,no)=>{let r=db.transaction(STORE).objectStore(STORE).get('state');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});if(saved)s={...s,...saved};s.items=(s.items||[]).map(x=>({...x,group:x.group||'General',saved:Number(x.saved)||0,photo:x.photo||''}));s.history=s.history||[];$('balance').value=s.balance;$('daily').value=s.daily;$('currency').value=s.currency;render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch{render();toast('Storage unavailable — open in Safari')}})();
 })();
 </script></main></body></html>
