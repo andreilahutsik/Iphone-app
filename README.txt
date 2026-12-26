@@ -1,4 +1,4 @@
-Money Planner v7.2.8
-Flat GitHub Pages package. Upload all files in this ZIP to the repository root.
-Includes transaction editing and startup theme/loading improvements.
-Export an in-app backup before replacing your existing files.
+Money Planner v7.2.9
+Flat GitHub Pages package. Upload all files directly to repository root.
+Changes: savings progress filters to funded items, per-item Calculate restored, redundant transaction form card removed, net worth and finance cards swapped between Overview and Dashboard.
+Export a backup before updating.
