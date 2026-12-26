@@ -1,7 +1,7 @@
-Money Planner v7.2.3
+Money Planner v7.2.4
 ====================
 Changes from v7.2.0:
-- Corrected app footer, page title, manifest and service-worker version to v7.2.3.
+- Corrected app footer, page title, manifest and service-worker version to v7.2.4.
 - Moved the wishlist budget-impact dot and priority pill beside the item price.
 - Replaced the investment allocation donut with a real SVG time-series line chart of portfolio value.
 - Stores one portfolio snapshot per day when the app is opened; a Record snapshot button allows additional manual points.
