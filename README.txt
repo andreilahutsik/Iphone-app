@@ -1,13 +1,11 @@
-Money Planner v8.1.5
+Money Planner v8.1.6
 
-Fix:
-- Corrected the Spending Overview HTML structure: the donut chart had accidentally remained inside the header flex row. This caused the donut, heading, and date controls to shift horizontally/vertically depending on the legend content.
-- Closed the header row before the donut chart and gave the Spending Overview card a stable layout.
-- Donut is centered horizontally in the full card at a fixed desktop size.
-- Category legend is centered beneath the donut with a reserved layout slot, so zero/multiple categories do not move the chart.
-- Previous/next/date/period controls remain in the header row; they no longer share layout with the chart.
-- Income/expense quick-action buttons have fixed 112px positions in a centered 384px grid.
-- Mobile layout remains stacked and responsive.
+Changes:
+- Added a compact secondary line to the Overview net-worth card showing the main account's available balance in that account's own currency.
+- Main account selection follows existing app logic: legacy-main account, then an account named Main, then the first account. Net-worth math is unchanged.
+- Fixed iPhone calendar positioning using viewport-aware fixed coordinates. The calendar aligns to the date control while clamping its left/right edges within the visible screen.
+- Calendar repositions on resize, scroll, and month navigation; it can move above the date control when there is not enough room below.
+- Mac layout and existing data schema are preserved.
 
 Install:
 1. Export a backup from Settings.
@@ -18,4 +16,4 @@ Install:
 Validation:
 - Inline JavaScript syntax checked with Node.js.
 - ZIP integrity checked.
-- No live browser test has been performed.
+- No live browser testing on iPhone/Mac has been performed.
