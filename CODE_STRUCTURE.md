@@ -1,31 +1,21 @@
-# Money Planner — Code Map
+# Money Planner v8.0.0 — Architecture Notes
 
-This is a maintenance-only documentation addition for v7.2.7.
-No application behavior, data schema, UI layout, or version/cache identifier was changed.
+## Current architecture
+- `index.html`: single-page PWA UI, CSS, application logic.
+- IndexedDB (`purchase-planner-v2`, object store `app`): local-first persistent application state. Identifiers intentionally unchanged.
+- Supabase: optional authenticated cloud synchronization.
+- `sw.js`: app-shell cache and PWA lifecycle.
 
-## Main files
+## Functional modules
+- Wishlist and savings calculator.
+- Finance accounts, transactions, categories and editable exchange rates.
+- Recurring income/payments and notification permission flow.
+- Dashboard, cash-flow forecast, budgets and savings goals.
+- Investments, sales, snapshots, allocation and portfolio indicators.
+- Analytics and financial simulator.
 
-- `index.html` — app markup, styles, and application JavaScript.
-- `sw.js` — service worker and app-shell cache.
-- `manifest.json` — installable PWA metadata.
-- `icon-192.png`, `icon-512.png` — PWA icons.
+## Native iOS preparation
+The current web app is not a native iOS application. A future SwiftUI/WidgetKit companion should consume a documented, versioned data contract rather than depend on DOM details. Recommended next engineering steps: extract pure finance calculations into tested modules; define JSON schemas and migrations; expose authenticated Supabase data through least-privilege policies; add automated backup/restore and sync-conflict tests; then implement a SwiftUI client and App Group-backed widget cache. Do not share Supabase service-role credentials with clients.
 
-## Main JavaScript areas
-
-1. **Bootstrap and persistence** — IndexedDB setup, state loading/saving, and shared UI helpers.
-2. **Wishlist** — item groups, purchase planning, saved amounts, and item rendering.
-3. **Finance** — accounts, transactions, categories, recurring payments, and spending overview.
-4. **Cloud sync** — Supabase connection, upload/download, status, and diagnostics.
-5. **Financial modules** — dashboard, budgets, savings goals, investments, liabilities, analytics, and calendar.
-6. **Investment history** — purchase baselines, daily/manual portfolio snapshots, sales, and sale reversal actions.
-
-## Data-safety notes
-
-- Keep the IndexedDB database and object-store names unchanged unless implementing an explicit migration.
-- Keep existing state property names stable for backup import/export and cloud sync compatibility.
-- Investment sales create linked income transactions; reversing a sale must reverse the linked account credit and restore the holding.
-- Historical investment snapshots are user-editable records. Do not silently rewrite past snapshots when current holdings change.
-
-## Refactor policy
-
-Prefer small, isolated changes. Before changing behavior, data fields, persistence, or service-worker caching, add a migration/test plan and verify backup export/import and cross-device sync.
+## Score methodology
+Financial Health and Investment Health are educational indicators based on recorded data, not credit ratings or investment recommendations. Missing data is shown as unavailable rather than treated as zero.
