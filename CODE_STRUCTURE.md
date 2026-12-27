@@ -19,3 +19,10 @@ The current web app is not a native iOS application. A future SwiftUI/WidgetKit 
 
 ## Score methodology
 Financial Health and Investment Health are educational indicators based on recorded data, not credit ratings or investment recommendations. Missing data is shown as unavailable rather than treated as zero.
+
+## v8.1.0 changes
+- Overview is the default finance tab at startup; no persisted data schema changes.
+- Spending Overview uses calendar-aligned period bounds and period-relative navigation offsets.
+- Wishlist sorting is a presentation-only sort layered on top of the existing group filter.
+- Target savings calculation converts entered currency to the app's base currency using the existing FX quote convention, then divides by configured earnings per workday.
+- Motion is CSS-based and honors `prefers-reduced-motion`.
