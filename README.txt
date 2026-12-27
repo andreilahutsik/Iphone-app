@@ -1,22 +1,18 @@
-Money Planner v8.1.2
+Money Planner v8.1.3
 
-Flat GitHub Pages package. Upload the files directly to your repository root.
+What's fixed:
+- Removed the old explanatory footer/help copy that the user asked to remove.
+- Reworked the desktop/Mac Spending Overview into a balanced two-column chart and category breakdown layout. The phone layout remains stacked.
+- Replaced the unreliable hidden native date picker with an in-app calendar popover. Click the date pill to open the calendar, navigate months, and select any date up to today. Future dates are disabled.
+- Existing app data schema and Supabase configuration are unchanged.
 
-What's new in 8.1.2:
-- Spending Overview donut now stays centered in a stable one-column layout, regardless of whether the selected period has zero, one, or multiple expense categories.
-- Empty-state helper text is centered below the donut instead of being squeezed into the category legend.
-- The displayed date is now a clickable date selector. Clicking it opens the native calendar date picker, allowing direct date selection. The selected period remains day/week/month/year-aware; future dates are not allowed.
-- Added built-in Smoking and Travel expense categories. Existing customized categories are preserved; the new categories are added only when missing.
-- Added category icons for Smoking and Travel.
+Install:
+1. Export a backup from Settings.
+2. Extract this ZIP and upload all files directly to the GitHub repository root.
+3. Commit/push and wait for GitHub Pages deployment.
+4. Fully close and reopen the installed PWA.
 
-Data compatibility:
-- Existing IndexedDB database and app state schema are retained.
-- Existing transactions, accounts, investments, wishlist, exchange rates and Supabase settings are preserved.
-- Export a backup from Settings before replacing your existing GitHub Pages files.
-- Upload all files in this archive to the repository root and allow GitHub Pages to deploy.
-- If the installed PWA continues showing an older version, fully close it and reopen after deployment.
-
-Testing:
-- All inline JavaScript blocks passed Node.js syntax checks.
-- ZIP archive integrity checked.
-- Full live browser testing on Mac/iPhone has not been performed.
+Validation:
+- Inline JavaScript syntax checked with Node.js.
+- ZIP integrity checked.
+- Live browser testing on Mac/iPhone has not been performed.
