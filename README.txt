@@ -1,10 +1,13 @@
-Money Planner v8.1.4
+Money Planner v8.1.5
 
-Fixes:
-- Removed the empty Spending Overview helper sentence completely.
-- Moved the calendar popover inside the date control's positioned wrapper. It now opens directly below the date button instead of being laid out at the bottom of the page.
-- Calendar width adapts to narrow phone screens and it appears above surrounding content.
-- Existing data schema and Supabase settings are unchanged.
+Fix:
+- Corrected the Spending Overview HTML structure: the donut chart had accidentally remained inside the header flex row. This caused the donut, heading, and date controls to shift horizontally/vertically depending on the legend content.
+- Closed the header row before the donut chart and gave the Spending Overview card a stable layout.
+- Donut is centered horizontally in the full card at a fixed desktop size.
+- Category legend is centered beneath the donut with a reserved layout slot, so zero/multiple categories do not move the chart.
+- Previous/next/date/period controls remain in the header row; they no longer share layout with the chart.
+- Income/expense quick-action buttons have fixed 112px positions in a centered 384px grid.
+- Mobile layout remains stacked and responsive.
 
 Install:
 1. Export a backup from Settings.
