@@ -1,17 +1,15 @@
-Money Planner v8.2.1
+Money Planner v8.2.2
 
-Focused visual correction to v8.2.0:
-- Finance / Wishlists switch is now part of the header layout, between the title area and Settings.
-- Settings button has its own reserved space and is no longer covered by the mode switch.
-- Header wraps cleanly on narrower screens.
-- Footer version label now displays v8.2.1.
-- Manifest and service-worker cache version updated.
+Changes:
+- Fixed the wishlist Work Calculator item selector so it displays item names and prices instead of raw item IDs.
+- Removed the stray lower outline from the Goals section only.
+- Moved Financial Future Simulator into Investments, directly below Investment Sale History.
+- Reordered finance navigation: Overview, Dashboard, Budgets, Accounts & Rates, Transactions, Investments, Analytics, Cash Flow, Goals, Recurring.
+- Updated the app, manifest, and service-worker cache version to 8.2.2.
 
-No finance calculations, storage identifiers, feature logic, or event handlers were intentionally changed.
+No IndexedDB database/store names, Supabase settings, finance calculations, account records, or backup formats were intentionally changed.
 
 Install:
-1. Export a backup from Settings.
-2. Replace the GitHub Pages repository files with the ZIP contents.
-3. Commit and push, wait for deployment, then close and reopen the PWA.
-
-Validation: JavaScript syntax and ZIP integrity checks passed. Live device testing is still required.
+1. Export a backup from Settings before replacing files.
+2. Upload the ZIP contents directly to the root of your GitHub Pages repository (do not create a nested folder).
+3. Commit and push, wait for GitHub Pages deployment, then close and reopen the PWA.
