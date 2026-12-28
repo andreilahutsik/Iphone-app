@@ -1,4 +1,4 @@
-# Money Planner v8.2.2 — Architecture Notes
+# Money Planner v8.2.3 — Architecture Notes
 
 ## Current architecture
 - `index.html`: single-page PWA UI, CSS, application logic.
