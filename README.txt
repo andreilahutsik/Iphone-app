@@ -1,7 +1,17 @@
-Money Planner v8.2.0 — Visual redesign
+Money Planner v8.2.1
 
-This release applies the first minimal dark-green visual concept to the existing interface. It is a CSS/presentation update; application logic, data storage identifiers, feature IDs, and interaction handlers are preserved.
+Focused visual correction to v8.2.0:
+- Finance / Wishlists switch is now part of the header layout, between the title area and Settings.
+- Settings button has its own reserved space and is no longer covered by the mode switch.
+- Header wraps cleanly on narrower screens.
+- Footer version label now displays v8.2.1.
+- Manifest and service-worker cache version updated.
 
-Before publishing: export a backup from Settings. Replace the GitHub Pages files with the ZIP contents at the repository root, commit, and wait for deployment.
+No finance calculations, storage identifiers, feature logic, or event handlers were intentionally changed.
 
-Validation: ZIP integrity and inline JavaScript syntax checked. No live browser/device interaction test performed.
+Install:
+1. Export a backup from Settings.
+2. Replace the GitHub Pages repository files with the ZIP contents.
+3. Commit and push, wait for deployment, then close and reopen the PWA.
+
+Validation: JavaScript syntax and ZIP integrity checks passed. Live device testing is still required.
