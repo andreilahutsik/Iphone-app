@@ -19,3 +19,8 @@ Money Planner v8.2.3
 - Fixed navigation visibility when switching between Finance sections and Wishlists.
 - Removed a stale reference to the moved Simulator section that interrupted tab switching and left the wishlist hidden.
 - Mode switch and tab navigation now stay synchronized.
+
+
+Money Planner v8.2.4
+- Added English/Russian/Polish language selector in Settings. Selection is saved locally.
+- Added account activity workflow: account-specific income/expense entries with category, date, note and per-account history. Every adjustment is recorded in the existing transaction ledger.

@@ -26,3 +26,8 @@ Financial Health and Investment Health are educational indicators based on recor
 - Wishlist sorting is a presentation-only sort layered on top of the existing group filter.
 - Target savings calculation converts entered currency to the app's base currency using the existing FX quote convention, then divides by configured earnings per workday.
 - Motion is CSS-based and honors `prefers-reduced-motion`.
+
+
+## v8.2.4 changes
+- Settings language selector supports English, Russian and Polish. Language choice is persisted in local storage and applied to static and dynamically rendered UI text.
+- Account activity supports categorized account-specific income/expense entries, recorded in the existing transaction ledger, plus account-filtered transaction history.
