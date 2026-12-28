@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" class="app-loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Money Planner"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>Money Planner v8.1.9</title><script>
+<!doctype html><html lang="en" class="app-loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Money Planner"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>Money Planner v8.2.0</title><script>
 (()=>{try{const mode=localStorage.getItem('pp-theme')||'system';const dark=mode==='dark'||(mode==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light'}catch(e){}})();
 </script>
 <style>
@@ -171,6 +171,37 @@ button:active{transform:scale(.97)}.tab.active{animation:tabPop .22s ease}.card,
 /* v8.1.9 */
 .main-account-balance{display:block;margin-top:7px;font-size:clamp(12px,1.8vw,14px);font-weight:600;line-height:1.35;opacity:.82}
 .spend-calendar{max-height:min(78vh,560px);overflow-y:auto;overscroll-behavior:contain}
+
+/* v8.2.0 visual redesign — presentation only; existing IDs and behavior are retained. */
+:root{--bg:#0d1512;--p:#14211c;--p2:#1d3028;--line:#30483d;--t:#e7f0eb;--m:#9aafa3;--a:#70c894;--g:#36b879;--r:#e87979;--shadow:0 12px 34px rgba(0,0,0,.16)}
+body{padding:24px clamp(18px,4vw,56px) 44px;background:radial-gradient(ellipse at 50% -20%,#193c2c 0%,#0d1512 55%);color:var(--t)}
+main{max-width:1280px;margin:0 auto}
+.top{padding:12px 4px 20px}.top .row{align-items:center!important}.eyebrow{font-size:11px;letter-spacing:2px;color:#47c889}.top h1{font-size:34px;letter-spacing:-1.1px;margin:6px 0}.top .muted{font-size:15px}
+.top #settingsOpen{min-width:48px!important;height:48px;border-radius:15px;background:#1c3028;border:1px solid #385347;color:#dcebe2}
+.mode-switch{position:absolute;right:82px;top:31px;width:320px;max-width:calc(100% - 150px);margin:0;background:#172820;border:1px solid #30483d;border-radius:16px;padding:4px;z-index:2}
+.mode-switch button{min-height:42px;border-radius:12px;color:#a9beb2;font-size:14px}.mode-switch button.active{background:#218653;color:#fff;box-shadow:0 4px 14px #16734755}
+.tabs{gap:8px;padding:7px 0 14px;scrollbar-width:thin}.tab{border-radius:13px;padding:10px 15px;min-height:42px;background:#111c17;border-color:#2b4237;color:#a9beb2;font-size:13px}.tab.active{background:#238a56;border-color:#238a56;color:#fff}
+.card,.item{background:linear-gradient(145deg,#172720,#132019);border:1px solid #30483d;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 8px 26px rgba(0,0,0,.10)}
+.title{font-size:19px;letter-spacing:-.3px}.hint{font-size:13px;line-height:1.55}
+.hero-kpi{background:linear-gradient(110deg,#124b32,#176c46);border:1px solid #27885a;border-radius:22px;padding:20px 24px;margin:12px 0 16px;box-shadow:none}.hero-kpi small{font-size:12px;letter-spacing:.5px}.hero-kpi strong{font-size:34px;letter-spacing:-.7px;margin:5px 0}.hero-kpi span{font-size:15px}.main-account-balance{font-size:13px!important;margin-top:7px}
+#home>.card:first-of-type{padding:17px 20px;margin-top:0;background:#14221c}#home>.card:first-of-type .title{margin-bottom:10px}
+#spendingOverviewCard{padding:20px 22px 18px;min-height:490px;background:linear-gradient(145deg,#172720,#132019)}
+#spendingOverviewCard>.spending-overview-header{min-height:48px}
+#spendingOverviewCard .donut-wrap{min-height:370px;padding:24px 0 6px!important;gap:12px!important}
+#spendingOverviewCard #expenseDonut{width:280px!important;height:280px!important;max-width:min(72vw,280px)!important}
+#spendingOverviewCard #expenseLegend{min-height:42px!important;gap:10px 24px!important}
+#spendingOverviewCard+.quick-actions{max-width:360px!important;width:min(100%,360px)!important;margin:12px auto 22px!important}
+#spendingOverviewCard+.quick-actions>button{width:96px!important;height:96px!important;min-height:96px!important;max-width:96px!important;border-width:1.5px!important;background:#f8fffb!important}
+#spendingOverviewCard+.quick-actions>button span{font-size:48px!important}
+input,select,textarea{background:#0f1b15;border-color:#30483d;color:var(--t);border-radius:12px;min-height:46px}
+.primary{background:#238a56;border-radius:12px;min-height:46px}.secondary{background:#1d3028;border-color:#30483d;color:#dcebe2;border-radius:12px}
+.stat{background:#1c3028;border-radius:14px}.stat small{font-size:12px}.stat strong{font-size:20px}
+.spend-date-trigger{background:#1d3028;border:1px solid #30483d;color:#dcebe2;padding:10px 14px;border-radius:999px}
+.spend-calendar{width:300px;max-width:calc(100vw - 24px);background:#172720;border:1px solid #3a5548;border-radius:18px;padding:14px;box-shadow:0 18px 48px #0008}
+.spend-calendar-day.selected{background:#55c98b;color:#082015}
+@media(max-width:850px){body{padding:18px 16px 34px}.mode-switch{position:static;width:100%;max-width:none;margin:10px 0 12px}.top{padding-bottom:8px}.top h1{font-size:29px}.tabs{padding-bottom:12px}.card,.item{padding:16px;border-radius:18px}#spendingOverviewCard{min-height:0}#spendingOverviewCard .donut-wrap{min-height:0;padding:20px 0 8px!important}}
+@media(max-width:520px){body{padding-left:12px;padding-right:12px}.top .muted{font-size:14px}.tab{padding:9px 12px}.hero-kpi{padding:18px}.hero-kpi strong{font-size:30px}#spendingOverviewCard>.spending-overview-header{gap:10px!important}#spendingOverviewCard>.spending-overview-header>.row{gap:5px!important}#spendingOverviewCard #expenseDonut{width:min(72vw,280px)!important;height:min(72vw,280px)!important}#spendingOverviewCard+.quick-actions{width:min(100%,300px)!important}#spendingOverviewCard+.quick-actions>button{width:88px!important;height:88px!important;min-height:88px!important;max-width:88px!important} }
+
 </style></head><body><main>
 <header class="top"><div class="row" style="align-items:flex-start"><div><div class="eyebrow">YOUR MONEY, IN ONE PLACE</div><h1>Money Planner</h1><div class="muted">Finance and wishlist, working together.</div></div><button class="secondary" type="button" id="settingsOpen" aria-label="Open settings" title="Settings" style="min-width:44px;font-size:20px;padding:7px">⚙</button></div></header><div class="mode-switch"><button id="financeMode" class="active" type="button">Finance</button><button id="wishlistMode" type="button">Wishlists</button></div>
 <nav class="tabs" id="financeTabs"><button class="tab active" data-tab="home">Overview</button><button class="tab" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="transactions">Transactions</button><button class="tab" data-tab="accounts">Accounts & Rates</button><button class="tab" data-tab="budgets">Budgets</button><button class="tab" data-tab="goals">Goals</button><button class="tab" data-tab="investments">Investments</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="calendar">Cash Flow</button><button class="tab" data-tab="simulator">Simulator</button><button class="tab" data-tab="recurring">Recurring</button></nav><nav class="tabs" id="wishlistTabs" hidden><button class="tab" data-tab="wishlist">My wishlist</button><button class="tab" data-tab="history">Purchased</button></nav>
