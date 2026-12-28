@@ -1,19 +1,17 @@
-Money Planner v8.1.6
+Money Planner v8.1.7
 
-Changes:
-- Added a compact secondary line to the Overview net-worth card showing the main account's available balance in that account's own currency.
-- Main account selection follows existing app logic: legacy-main account, then an account named Main, then the first account. Net-worth math is unchanged.
-- Fixed iPhone calendar positioning using viewport-aware fixed coordinates. The calendar aligns to the date control while clamping its left/right edges within the visible screen.
-- Calendar repositions on resize, scroll, and month navigation; it can move above the date control when there is not enough room below.
-- Mac layout and existing data schema are preserved.
+Fix:
+- Fixed the Mac calendar popover not appearing. A legacy duplicate CSS rule was overriding the viewport-fixed calendar positioning added in v8.1.6.
+- Added a final, explicit fixed-position override so desktop and mobile both use the viewport-aware positioning logic.
+- Preserves the v8.1.6 main-account balance line and mobile calendar placement.
 
 Install:
 1. Export a backup from Settings.
 2. Upload all ZIP contents directly to the GitHub Pages repository root.
 3. Commit/push and wait for deployment.
-4. Fully close and reopen the installed PWA.
+4. Close and reopen the installed PWA.
 
 Validation:
 - Inline JavaScript syntax checked with Node.js.
 - ZIP integrity checked.
-- No live browser testing on iPhone/Mac has been performed.
+- No live Mac browser test has been performed.
