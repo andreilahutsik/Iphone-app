@@ -24,3 +24,12 @@ Money Planner v8.2.3
 Money Planner v8.2.4
 - Added English/Russian/Polish language selector in Settings. Selection is saved locally.
 - Added account activity workflow: account-specific income/expense entries with category, date, note and per-account history. Every adjustment is recorded in the existing transaction ledger.
+
+
+Money Planner v8.2.5
+- Spending Overview donut category labels are now interactive. Selecting a category opens Transactions and filters the list to that category.
+- Added a category filter directly to Transactions, alongside the existing period and type filters.
+- Fixed transaction date sorting: Newest first and Oldest first now sort by transaction date, using creation time as a tie-breaker for same-day entries. Amount sorting remains available.
+- Updated the app version and service-worker cache to 8.2.5.
+
+Install: Export a backup from Settings before replacing files. Upload the ZIP contents directly to the root of your GitHub Pages repository, commit and push, then reopen the PWA after deployment.
