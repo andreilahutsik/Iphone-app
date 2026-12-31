@@ -33,9 +33,14 @@ Financial Health and Investment Health are educational indicators based on recor
 - Account activity supports categorized account-specific income/expense entries, recorded in the existing transaction ledger, plus account-filtered transaction history.
 
 
-## v8.2.7 changes
+## v8.2.8 changes
 - Spending Overview defaults to the current month.
 - Removed the Savings progress “Manage items” button only; the existing saved amount > 0 filter is unchanged.
 - Transaction Date and Note fields stack on narrow screens to prevent overlap.
 - Transactions category management is a native collapsible section, closed by default.
 - Confirmed the obsolete footer/help text is absent.
+
+
+## v8.2.8 additions
+- Currency balance input is displayed to two decimal places to avoid binary floating-point artifacts.
+- Analytics includes a persistent monthly income plan: expected earnings and hours, actual hours, and actual earnings derived from income transactions for the selected month.
