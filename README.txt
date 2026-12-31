@@ -13,3 +13,11 @@ Install
 4. Reopen the app after deployment. If the old version remains cached, close and reopen the installed PWA after the service worker updates.
 
 Data model, IndexedDB store, Supabase settings, and backup format are unchanged.
+
+
+Version 8.2.7 changes:
+- Spending Overview defaults to This month on launch.
+- Removed only the Manage items button from Savings progress; existing saved-items-only display is unchanged.
+- Fixed mobile Date and Note form fields to stack without overlapping.
+- Categories management in Transactions is now collapsed by default and expandable.
+- Removed the previously specified footer/help text (mandatory release check).
